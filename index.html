@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
     <title>YouTube Clone</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +19,7 @@
                 <i class="material-icons">menu</i>
             </button>
             <a href="#" class="logo" id="logo-link">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube Clone home">
+                <img src="images/ui/logo.png" alt="YouTube Clone home" width="178" height="48">
             </a>
         </div>
 
@@ -33,78 +34,105 @@
         </div>
 
         <div class="right-section">
-            <button type="button" class="icon-btn hide-mobile" aria-label="Create" title="Create"><i class="material-icons">video_call</i></button>
-            <button type="button" class="icon-btn hide-mobile" aria-label="Apps" title="Apps"><i class="material-icons">apps</i></button>
-            <button type="button" class="icon-btn" aria-label="Notifications" title="Notifications"><i class="material-icons">notifications</i></button>
-            <img class="account-avatar" src="images/avatar.jpg" alt="Your account">
+            <button type="button" class="create-btn hide-mobile" aria-label="Create" title="Create">
+                <i class="material-icons">add</i><span>Create</span>
+            </button>
+            <button type="button" class="icon-btn" aria-label="Notifications" title="Notifications">
+                <i class="material-icons-outlined">notifications</i>
+            </button>
+            <img class="account-avatar" src="images/me.jpg" alt="Your account">
         </div>
     </header>
 
     <div class="content-area">
         <!-- SIDEBAR -->
         <aside id="sidebar">
-            <nav>
+            <nav aria-label="Main">
                 <a href="#" class="nav-link active" data-view="home">
-                    <i class="material-icons">home</i><span>Home</span>
+                    <i class="material-icons-outlined" data-icon="home">home</i><span>Home</span>
                 </a>
-                <a href="#" class="nav-link" data-view="explore">
-                    <i class="material-icons">explore</i><span>Explore</span>
+                <a href="#" class="nav-link" data-view="shorts">
+                    <img class="nav-img" src="images/ui/shorts-outline.png" alt=""><span>Shorts</span>
                 </a>
                 <a href="#" class="nav-link" data-view="subscriptions">
-                    <i class="material-icons">subscriptions</i><span>Subscriptions</span>
+                    <i class="material-icons-outlined" data-icon="subscriptions">subscriptions</i><span>Subscriptions</span>
+                    <span class="new-dot" id="subs-dot" hidden></span>
                 </a>
-                <a href="#" class="nav-link" data-view="trending">
-                    <i class="material-icons">whatshot</i><span>Trending</span>
-                </a>
-                <a href="#" class="nav-link" data-view="library">
-                    <i class="material-icons">video_library</i><span>Library</span>
+                <a href="#" class="nav-link" data-view="music">
+                    <i class="material-icons-outlined" data-icon="play_circle">play_circle</i><span>YouTube Music</span>
                 </a>
 
                 <hr>
 
+                <a href="#" class="nav-link nav-secondary" data-view="trending">
+                    <i class="material-icons-outlined" data-icon="whatshot">whatshot</i><span>Trending</span>
+                </a>
                 <a href="#" class="nav-link nav-secondary" data-view="history">
-                    <i class="material-icons">history</i><span>History</span>
+                    <i class="material-icons-outlined" data-icon="history">history</i><span>History</span>
                 </a>
                 <a href="#" class="nav-link nav-secondary" data-view="watch-later">
-                    <i class="material-icons">watch_later</i><span>Watch Later</span>
+                    <i class="material-icons-outlined" data-icon="watch_later">watch_later</i><span>Watch Later</span>
                 </a>
                 <a href="#" class="nav-link nav-secondary" data-view="liked">
-                    <i class="material-icons">thumb_up</i><span>Liked Videos</span>
+                    <i class="material-icons-outlined" data-icon="thumb_up">thumb_up</i><span>Liked Videos</span>
                 </a>
 
                 <hr>
 
-                <a href="#" class="nav-link nav-secondary"><i class="material-icons">settings</i><span>Settings</span></a>
-                <a href="#" class="nav-link nav-secondary"><i class="material-icons">flag</i><span>Report History</span></a>
-                <a href="#" class="nav-link nav-secondary"><i class="material-icons">help</i><span>Help</span></a>
-                <a href="#" class="nav-link nav-secondary"><i class="material-icons">feedback</i><span>Send Feedback</span></a>
+                <a href="#" class="nav-heading nav-secondary" data-view="subscriptions">
+                    <span>Subscriptions</span><i class="material-icons">chevron_right</i>
+                </a>
+                <div class="channel-list nav-secondary" id="channel-list"></div>
+                <hr class="nav-secondary">
             </nav>
         </aside>
         <div class="backdrop" id="backdrop" hidden></div>
 
         <!-- MAIN -->
         <main>
-            <div class="chips" id="chips" role="tablist" aria-label="Filter by topic"></div>
+            <div class="chips-bar">
+                <div class="chips" id="chips" role="tablist" aria-label="Filter by topic"></div>
+                <button type="button" class="chips-arrow" id="chips-next" aria-label="More topics" hidden>
+                    <i class="material-icons">chevron_right</i>
+                </button>
+            </div>
             <h2 class="view-title" id="view-title" hidden></h2>
             <div class="video-grid" id="video-grid"></div>
+
+            <section class="shorts-shelf" id="shorts-shelf" aria-labelledby="shorts-heading" hidden>
+                <h2 class="shelf-title" id="shorts-heading">
+                    <img src="images/ui/shorts-red.png" alt="" width="32" height="32">Shorts
+                </h2>
+                <div class="shorts-row" id="shorts-row"></div>
+            </section>
+
+            <div class="video-grid" id="video-grid-more"></div>
+
             <div class="empty-state" id="empty-state" hidden>
-                <i class="material-icons">search_off</i>
+                <i class="material-icons-outlined" id="empty-icon">search_off</i>
                 <p id="empty-text">No videos found.</p>
             </div>
         </main>
+    </div>
+
+    <!-- CARD MENU (three dots) -->
+    <div class="card-menu" id="card-menu" role="menu" hidden>
+        <button type="button" role="menuitem" id="menu-later"><i class="material-icons-outlined">watch_later</i><span>Save to Watch Later</span></button>
+        <button type="button" role="menuitem" id="menu-like"><i class="material-icons-outlined">thumb_up</i><span>Like</span></button>
     </div>
 
     <!-- WATCH DIALOG -->
     <dialog id="watch-dialog" aria-labelledby="watch-title">
         <button type="button" class="icon-btn close-btn" id="close-dialog" aria-label="Close"><i class="material-icons">close</i></button>
         <div class="player" id="player">
+            <img id="player-img" src="" alt="">
             <i class="material-icons play-icon">play_circle</i>
         </div>
         <div class="watch-info">
             <h2 id="watch-title">Video title</h2>
             <div class="watch-row">
                 <div class="channel-row">
-                    <span class="channel-avatar" id="watch-avatar">C</span>
+                    <img class="channel-avatar" id="watch-avatar" src="" alt="">
                     <div>
                         <p class="channel-name strong" id="watch-channel">Channel</p>
                         <p class="video-stats" id="watch-subs">Subscribers</p>
@@ -113,10 +141,10 @@
                 </div>
                 <div class="watch-actions">
                     <button type="button" class="pill-btn" id="like-btn" aria-pressed="false">
-                        <i class="material-icons">thumb_up</i><span id="like-count">0</span>
+                        <i class="material-icons-outlined">thumb_up</i><span id="like-count">0</span>
                     </button>
                     <button type="button" class="pill-btn" id="later-btn" aria-pressed="false">
-                        <i class="material-icons">watch_later</i><span>Save</span>
+                        <i class="material-icons-outlined">watch_later</i><span>Save</span>
                     </button>
                 </div>
             </div>
