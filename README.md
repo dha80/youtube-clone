@@ -1,6 +1,6 @@
 # ▶️ YouTube Clone
 
-A YouTube home page clone with a video grid, category chips, live search and working library views.
+A dark-mode YouTube home page clone, coded from my own UI design: a video grid, a Shorts shelf, category chips, live search and working library views.
 
 ### 🔗 [Live Demo](https://dha80.github.io/youtube-clone/)
 
@@ -10,12 +10,16 @@ A YouTube home page clone with a video grid, category chips, live search and wor
 
 ## ✨ Features
 
+- **Dark mode** interface built to match my Figma design
 - Responsive **video grid** with thumbnails, channels and view counts
+- **Shorts shelf** on the home page and a separate **Shorts** view
 - **Category chips** to filter videos
+- **Subscriptions list** in the sidebar with channel pages and new-video dots
+- **Three-dot menu** on each card to save or like a video
 - **Live search** by title or channel
 - **Watch dialog** with Like, Save and Subscribe buttons
-- Working **Trending**, **Liked Videos**, **Watch Later** and **Subscriptions** views
-- Likes, saved videos and subscriptions are **saved in localStorage**
+- Working **Trending**, **History**, **Liked Videos**, **Watch Later** and **Subscriptions** views
+- Likes, saved videos, subscriptions and history are **saved in localStorage**
 
 ## 🛠️ Built With
 
@@ -36,14 +40,15 @@ You can also use the **Live Server** extension in VS Code.
 ## 📁 Project Structure
 
 ```
-index.html   # Header, sidebar, grid, dialog
-style.css    # Styles
-script.js    # Videos data, filters, views, persistence
-images/      # Avatars
+index.html   # Header, sidebar, grid, Shorts shelf, dialog
+style.css    # Dark theme styles
+script.js    # Videos and Shorts data, filters, views, persistence
+images/      # Thumbnails, Shorts, channel avatars, UI assets
 ```
 
 ## 📚 What I Learned
 
+- Turning a UI design into a pixel-close build
 - CSS Grid layouts
 - Filtering and searching data
 - Modal dialogs
